@@ -13,6 +13,14 @@ require("envs")
 -- Source: ~/.config/hypr/windows.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("windows")
 
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("swayosd-server")
+    hl.exec_cmd("hyprpaper")
+end)
+
 -- Monitor setup
 -- https://wiki.hypr.land/Configuring/Monitors/
 hl.env("GDK_SCALE", "1.5")
@@ -34,8 +42,8 @@ hl.monitor({
 
 hl.monitor({
     output = "HDMI-A-1",
-    mode = "3840x2160@59.99700",
-    position = "2560x-450",
+    mode = "highres",
+    position = "-1440x-850",
     scale = "1.5",
     transform = 1,
 })
@@ -247,12 +255,4 @@ hl.config({
         },
     },
 })
-
-hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
-    hl.exec_cmd("uwsm-app -- swaybg -m fill -i ~/.config/hypr/bg.jpg")
-    hl.exec_cmd("uwsm-app -- waybar")
-    hl.exec_cmd("uwsm-app -- swayosd-server")
-    hl.exec_cmd("uwsm-app -- hyprpaper")
-end)
 
