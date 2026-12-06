@@ -1,0 +1,2 @@
+[binds]
+<Delete> = exec trash-put "$imv_current_file"; close
